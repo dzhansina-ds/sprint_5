@@ -13,5 +13,3 @@ def test_button_personal_account_success(driver):
     WebDriverWait(driver, 7).until(expected_conditions.visibility_of_element_located(SBLocators.SAVE_BUTTON))
     
     assert driver.find_element(*SBLocators.SAVE_BUTTON).is_displayed()
-
-    driver.quit()

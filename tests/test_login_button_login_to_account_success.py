@@ -13,5 +13,3 @@ def test_login_from_button_login_to_account_success(driver):
     WebDriverWait(driver, 7).until(expected_conditions.visibility_of_element_located(SBLocators.MAKE_ORDER_BUTTON))
     
     assert driver.find_element(*SBLocators.MAKE_ORDER_BUTTON).is_displayed()
-
-    driver.quit()

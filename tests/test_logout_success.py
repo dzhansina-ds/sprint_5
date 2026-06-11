@@ -16,5 +16,3 @@ def test_logout_success(driver):
     registr_link = WebDriverWait(driver, 7).until(expected_conditions.visibility_of_element_located(SBLocators.REGISTRATION_LINK))
     
     assert registr_link.is_displayed()
-
-    driver.quit()

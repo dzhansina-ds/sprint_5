@@ -18,5 +18,3 @@ def test_switch_sections_success (driver):
     assert driver.find_element(*SBLocators.BUNS_SECTION)
     assert driver.find_element(*SBLocators.SAUCES_SECTION)
     assert driver.find_element(*SBLocators.FILLINGS_SECTION)
-
-    driver.quit()

@@ -12,5 +12,3 @@ def test_enter_wrong_password_error(driver):
     WebDriverWait(driver, 7).until(expected_conditions.visibility_of_element_located(SBLocators.WRONG_PASSWORD_MESSAGE))
 
     assert driver.find_element(*SBLocators.WRONG_PASSWORD_MESSAGE).is_displayed()
-    
-    driver.quit()

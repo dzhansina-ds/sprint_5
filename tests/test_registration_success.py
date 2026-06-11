@@ -17,5 +17,3 @@ def test_registration_new_user_success(driver, new_login):
     driver.button_enter = WebDriverWait(driver, 7).until(expected_conditions.element_to_be_clickable(SBLocators.ENTER_BUTTON))
 
     assert driver.button_enter.is_displayed()
-    
-    driver.quit()
