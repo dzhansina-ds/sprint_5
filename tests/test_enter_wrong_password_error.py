@@ -5,11 +5,12 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions
 from data import SBData
 
-def test_enter_wrong_password_error(driver):
-    driver.find_element(*SBLocators.PERSONAL_ACCOUNT_BUTTON).click()
-    driver.find_element(*SBLocators.LOGIN_FIELD).send_keys(SBData.email)
-    driver.find_element(*SBLocators.PASSWORD_FIELD).send_keys(SBData.invalid_password)
-    driver.find_element(*SBLocators.ENTER_BUTTON).click()
-    WebDriverWait(driver, 7).until(expected_conditions.visibility_of_element_located(SBLocators.WRONG_PASSWORD_MESSAGE))
+class TestAuthErrors:
+    def test_enter_wrong_password_error(self, driver):
+        driver.find_element(*SBLocators.PERSONAL_ACCOUNT_BUTTON).click()
+        driver.find_element(*SBLocators.LOGIN_FIELD).send_keys(SBData.email)
+        driver.find_element(*SBLocators.PASSWORD_FIELD).send_keys(SBData.invalid_password)
+        driver.find_element(*SBLocators.ENTER_BUTTON).click()
+        WebDriverWait(driver, 7).until(expected_conditions.visibility_of_element_located(SBLocators.WRONG_PASSWORD_MESSAGE))
 
-    assert driver.find_element(*SBLocators.WRONG_PASSWORD_MESSAGE).is_displayed()
+        assert driver.find_element(*SBLocators.WRONG_PASSWORD_MESSAGE).is_displayed()
